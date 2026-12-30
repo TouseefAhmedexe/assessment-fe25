@@ -1,0 +1,401 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  background-color: #f0f2f5;
+  color: #1a1a2e;
+}
+
+/* ── Layout ─────────────────────────────────────────────── */
+
+.page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+.page-header {
+  margin-bottom: 24px;
+}
+
+.page-header h1 {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.page-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Card ────────────────────────────────────────────────── */
+
+.card {
+  background: #ffffff;
+  border: 1px solid #dde1e7;
+  border-radius: 8px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.section-title {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1a1a2e;
+  border-bottom: 1px solid #dde1e7;
+  padding-bottom: 10px;
+}
+
+.subsection-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #3d4a5c;
+  margin-top: 4px;
+}
+
+/* ── Form ────────────────────────────────────────────────── */
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-group label {
+  font-size: 13px;
+  font-weight: 500;
+  color: #3d4a5c;
+}
+
+.form-group input {
+  padding: 8px 12px;
+  border: 1px solid #c4cad4;
+  border-radius: 6px;
+  font-size: 14px;
+  color: #1a1a2e;
+  background: #ffffff;
+  transition: border-color 0.15s;
+}
+
+.form-group input:focus {
+  outline: none;
+  border-color: #4a6cf7;
+}
+
+/* ── Buttons ─────────────────────────────────────────────── */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 500;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.15s, opacity 0.15s;
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-primary {
+  background-color: #4a6cf7;
+  color: #ffffff;
+  align-self: flex-start;
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-color: #3a5ce6;
+}
+
+.btn-secondary {
+  background-color: #eef0f4;
+  color: #3d4a5c;
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background-color: #dde1e7;
+}
+
+.btn-danger {
+  background-color: #f04438;
+  color: #ffffff;
+}
+
+.btn-danger:hover:not(:disabled) {
+  background-color: #d93228;
+}
+
+.btn-sm {
+  padding: 5px 10px;
+  font-size: 12px;
+}
+
+/* ── Hidden input ────────────────────────────────────────── */
+
+.hidden-input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+}
+
+/* ── Profile image ───────────────────────────────────────── */
+
+.profile-image-upload {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.avatar-wrapper {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid #dde1e7;
+  background: #f0f2f5;
+  flex-shrink: 0;
+}
+
+.avatar-preview {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.avatar-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: #8a94a6;
+}
+
+.avatar-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.file-hint {
+  font-size: 12px;
+  color: #8a94a6;
+}
+
+/* ── Drop zone ───────────────────────────────────────────── */
+
+.drop-zone {
+  border: 2px dashed #c4cad4;
+  border-radius: 8px;
+  padding: 32px 16px;
+  text-align: center;
+  cursor: pointer;
+  background: #fafbfc;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.drop-zone:hover,
+.drop-zone:focus {
+  border-color: #4a6cf7;
+  background: #f0f4ff;
+  outline: none;
+}
+
+.drop-zone--active {
+  border-color: #4a6cf7;
+  background: #f0f4ff;
+}
+
+.drop-zone-text {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3d4a5c;
+  margin-bottom: 4px;
+}
+
+.drop-zone-subtext {
+  font-size: 13px;
+  color: #8a94a6;
+  margin-bottom: 8px;
+}
+
+.drop-zone-hint {
+  font-size: 12px;
+  color: #aab0bb;
+}
+
+/* ── Selected file list ──────────────────────────────────── */
+
+.selected-file-list,
+.uploaded-doc-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.selected-file-item,
+.uploaded-doc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  background: #f8f9fb;
+  border: 1px solid #dde1e7;
+  border-radius: 6px;
+}
+
+.file-type-badge {
+  flex-shrink: 0;
+  padding: 2px 7px;
+  background: #e8edff;
+  color: #4a6cf7;
+  border-radius: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.file-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.file-name {
+  font-size: 13px;
+  font-weight: 500;
+  color: #1a1a2e;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.file-meta {
+  font-size: 11px;
+  color: #8a94a6;
+}
+
+/* ── Progress bar ────────────────────────────────────────── */
+
+.progress-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.progress-wrapper label {
+  font-size: 13px;
+  color: #3d4a5c;
+  flex-shrink: 0;
+}
+
+.progress-wrapper progress {
+  flex: 1;
+  height: 8px;
+  border-radius: 4px;
+  overflow: hidden;
+  appearance: none;
+  border: none;
+}
+
+.progress-wrapper progress::-webkit-progress-bar {
+  background: #dde1e7;
+  border-radius: 4px;
+}
+
+.progress-wrapper progress::-webkit-progress-value {
+  background: #4a6cf7;
+  border-radius: 4px;
+}
+
+.progress-wrapper progress::-moz-progress-bar {
+  background: #4a6cf7;
+  border-radius: 4px;
+}
+
+.progress-label {
+  font-size: 12px;
+  color: #3d4a5c;
+  flex-shrink: 0;
+  min-width: 32px;
+  text-align: right;
+}
+
+/* ── Messages ────────────────────────────────────────────── */
+
+.error-message {
+  font-size: 13px;
+  color: #d92d20;
+  background: #fff4f2;
+  border: 1px solid #fda29b;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.success-message {
+  font-size: 13px;
+  color: #027a48;
+  background: #f0fdf4;
+  border: 1px solid #6ce9a6;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.error-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.error-item {
+  font-size: 12px;
+  color: #d92d20;
+  background: #fff4f2;
+  border: 1px solid #fda29b;
+  border-radius: 4px;
+  padding: 6px 10px;
+}
+
+/* ── Empty state ─────────────────────────────────────────── */
+
+.empty-state {
+  font-size: 13px;
+  color: #8a94a6;
+  padding: 12px 0;
+}
+
+/* ── Uploaded documents ──────────────────────────────────── */
+
+.uploaded-documents {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
